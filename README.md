@@ -121,6 +121,63 @@ Rotate credentials in the Groww developer portal if `.env` was ever exposed.
 
 ---
 
+## Publish to GitHub (private, username + token)
+
+Use a **Personal Access Token (PAT)** — not your GitHub account password.
+
+### One-time: create a token
+
+1. GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Tokens (classic)**  
+   Or: [github.com/settings/tokens](https://github.com/settings/tokens)
+2. **Generate new token (classic)**
+3. Scopes: check **`repo`** (full control of private repositories)
+4. Copy the token — you won’t see it again
+
+### First push
+
+Create an empty **private** repo on GitHub (no README / `.gitignore`), e.g.
+`nifty-pitbull-algo`, then:
+
+```bash
+cd nifty-pitbull-algo
+
+# HTTPS remote (no token in the URL — safer)
+git remote add origin https://github.com/YOUR_USERNAME/nifty-pitbull-algo.git
+# or switch an existing SSH remote:
+# git remote set-url origin https://github.com/YOUR_USERNAME/nifty-pitbull-algo.git
+
+git push -u origin main
+```
+
+When prompted:
+
+| Prompt | Enter |
+|--------|--------|
+| **Username** | Your GitHub username |
+| **Password** | Paste the **PAT** (not your login password) |
+
+### Later pushes
+
+```bash
+git add -A
+git commit -m "Describe your change"
+git push
+```
+
+Git may cache credentials after the first successful push (depends on your
+`credential.helper`).
+
+### Do not commit secrets
+
+These are already in `.gitignore` and must stay local:
+
+- `.env` (Groww API keys)
+- `.venv/`, `data_cache/`, `reports/*.csv`
+
+Never put a PAT inside `git remote` URLs or commit it to the repo.
+
+---
+
 ## Usage
 
 ### Backtest (no credentials)
